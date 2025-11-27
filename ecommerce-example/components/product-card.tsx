@@ -49,10 +49,10 @@ export default function ProductCard({ product }: { product: Product }) {
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
           <div className="absolute top-2 left-2 flex gap-1">
-            {product.bestseller && (
+            {Boolean(product.bestseller) && (
               <span className="bg-accent text-background text-xs font-bold px-2 py-1 rounded">Bestseller</span>
             )}
-            {product.eco_friendly && (
+            {Boolean(product.eco_friendly) && (
               <span className="bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">Eco</span>
             )}
           </div>

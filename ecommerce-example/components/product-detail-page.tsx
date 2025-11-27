@@ -23,6 +23,7 @@ export default function ProductDetailPage({ productId }: { productId: string }) 
   const { isFavorite, toggleFavorite } = useFavorites()
   const [quantity, setQuantity] = useState(1)
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false)
+  const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false)
 
   const { data: allProducts = [] } = useSWR("/api/products?limit=100", fetcher)
 
@@ -94,7 +95,26 @@ export default function ProductDetailPage({ productId }: { productId: string }) 
             )}
           </div>
 
-          <p className="text-lg text-muted-foreground leading-relaxed">{product.description}</p>
+          <div className="space-y-2">
+            <div className="relative">
+              <p
+                className={`text-lg text-muted-foreground leading-relaxed transition-all duration-300 overflow-hidden ${
+                  isDescriptionExpanded ? "max-h-none" : "max-h-32"
+                }`}
+              >
+                {product.description}
+              </p>
+              {!isDescriptionExpanded && (
+                <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background to-transparent pointer-events-none" />
+              )}
+            </div>
+            <button
+              onClick={() => setIsDescriptionExpanded(!isDescriptionExpanded)}
+              className="text-sm font-semibold text-primary hover:text-primary/80 transition-colors"
+            >
+              {isDescriptionExpanded ? "Show less" : "Show more"}
+            </button>
+          </div>
 
           <div className="grid grid-cols-2 gap-4 p-4 bg-secondary/30 rounded-lg">
             <div className="space-y-2 text-sm">

@@ -3,6 +3,7 @@ import fetch from "node-fetch"
 import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
+import { faker } from "@faker-js/faker"
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const dbPath = path.join(__dirname, "..", "data", "products.db")
@@ -67,6 +68,60 @@ const categoryImages = {
     "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?",
     "https://images.unsplash.com/photo-1571875257727-256c39da42af?",
   ],
+}
+
+function generateProductDescription(category, productName) {
+  const sections = [
+    `Introducing the ${productName}, a premium ${category.toLowerCase()} product designed to exceed your expectations. `,
+    `This exceptional product combines cutting-edge technology with elegant design, making it the perfect choice for discerning customers who demand the very best. `,
+    `Crafted with meticulous attention to detail, the ${productName} features ${faker.commerce.productAdjective()} materials and ${faker.commerce.productAdjective()} construction that ensures durability and longevity. `,
+    `The innovative design incorporates ${faker.commerce.productAdjective()} elements that set it apart from ordinary ${category.toLowerCase()} products. `,
+    `Whether you're looking for ${faker.commerce.productAdjective()} performance or ${faker.commerce.productAdjective()} aesthetics, this product delivers on all fronts. `,
+    `Key features include ${faker.commerce.productAdjective()} functionality, ${faker.commerce.productAdjective()} operation, and ${faker.commerce.productAdjective()} maintenance requirements. `,
+    `The ${productName} is engineered to provide ${faker.commerce.productAdjective()} results with minimal effort. `,
+    `Users will appreciate the ${faker.commerce.productAdjective()} interface that makes operation intuitive and straightforward. `,
+    `Built to last, this product features ${faker.commerce.productAdjective()} components that withstand the test of time. `,
+    `The ${productName} comes with comprehensive documentation and ${faker.commerce.productAdjective()} support to ensure you get the most out of your purchase. `,
+    `Experience the difference that quality makes with this ${faker.commerce.productAdjective()} ${category.toLowerCase()} solution. `,
+    `The design philosophy behind the ${productName} focuses on ${faker.commerce.productAdjective()} user experience and ${faker.commerce.productAdjective()} performance. `,
+    `Each unit undergoes rigorous quality control to ensure ${faker.commerce.productAdjective()} standards are met before reaching customers. `,
+    `The ${productName} is compatible with a wide range of ${faker.commerce.productAdjective()} systems and ${faker.commerce.productAdjective()} configurations. `,
+    `Customers consistently praise the ${faker.commerce.productAdjective()} value and ${faker.commerce.productAdjective()} reliability of this product. `,
+    `The ${productName} represents the pinnacle of ${category.toLowerCase()} innovation, combining ${faker.commerce.productAdjective()} features with ${faker.commerce.productAdjective()} design. `,
+    `With its ${faker.commerce.productAdjective()} capabilities, this product is suitable for both ${faker.commerce.productAdjective()} professionals and ${faker.commerce.productAdjective()} enthusiasts. `,
+    `The manufacturing process utilizes ${faker.commerce.productAdjective()} techniques and ${faker.commerce.productAdjective()} quality assurance measures. `,
+    `The ${productName} is backed by a comprehensive warranty and ${faker.commerce.productAdjective()} customer service. `,
+    `Invest in quality with the ${productName} - a ${faker.commerce.productAdjective()} choice for anyone seeking ${faker.commerce.productAdjective()} ${category.toLowerCase()} products. `,
+    `The product's ${faker.commerce.productAdjective()} construction ensures it can handle ${faker.commerce.productAdjective()} conditions while maintaining ${faker.commerce.productAdjective()} performance. `,
+    `Users will find the ${productName} to be ${faker.commerce.productAdjective()} versatile and ${faker.commerce.productAdjective()} adaptable to various needs. `,
+    `The ${productName} features ${faker.commerce.productAdjective()} ergonomics that prioritize comfort and ease of use. `,
+    `This product stands out in the ${category.toLowerCase()} market with its ${faker.commerce.productAdjective()} innovation and ${faker.commerce.productAdjective()} attention to detail. `,
+    `The ${productName} is designed with ${faker.commerce.productAdjective()} sustainability in mind, using ${faker.commerce.productAdjective()} materials and ${faker.commerce.productAdjective()} production methods. `,
+    `Experience ${faker.commerce.productAdjective()} results with the ${productName}, a product that truly delivers on its promises. `,
+    `The ${productName} combines ${faker.commerce.productAdjective()} aesthetics with ${faker.commerce.productAdjective()} functionality for an unparalleled user experience. `,
+    `With ${faker.commerce.productAdjective()} precision and ${faker.commerce.productAdjective()} craftsmanship, this product represents the best in ${category.toLowerCase()} design. `,
+    `The ${productName} is the result of ${faker.commerce.productAdjective()} research and ${faker.commerce.productAdjective()} development efforts. `,
+    `Customers choose the ${productName} for its ${faker.commerce.productAdjective()} reputation and ${faker.commerce.productAdjective()} track record of excellence. `,
+    `The product's ${faker.commerce.productAdjective()} features make it suitable for ${faker.commerce.productAdjective()} applications across various industries. `,
+    `The ${productName} offers ${faker.commerce.productAdjective()} customization options to meet your specific requirements. `,
+    `Built with ${faker.commerce.productAdjective()} materials sourced from ${faker.commerce.productAdjective()} suppliers, quality is guaranteed. `,
+    `The ${productName} is designed to integrate seamlessly with ${faker.commerce.productAdjective()} workflows and ${faker.commerce.productAdjective()} processes. `,
+    `Experience the ${faker.commerce.productAdjective()} difference with the ${productName} - where innovation meets excellence. `,
+    `The product's ${faker.commerce.productAdjective()} design philosophy ensures it remains ${faker.commerce.productAdjective()} relevant for years to come. `,
+    `The ${productName} is tested under ${faker.commerce.productAdjective()} conditions to ensure ${faker.commerce.productAdjective()} reliability. `,
+    `With its ${faker.commerce.productAdjective()} performance metrics, the ${productName} sets new standards in the ${category.toLowerCase()} category. `,
+    `The ${productName} is the perfect choice for those who refuse to compromise on quality and ${faker.commerce.productAdjective()} excellence. `,
+    `Join thousands of satisfied customers who have made the ${productName} their ${faker.commerce.productAdjective()} choice for ${category.toLowerCase()} needs. `,
+  ]
+
+  let description = sections.join('')
+  
+  // Ensure minimum 400 words by adding more content if needed
+  while (description.split(/\s+/).length < 400) {
+    description += `${faker.commerce.productDescription()}. ${faker.commerce.productDescription()}. ${faker.commerce.productDescription()}. `
+  }
+
+  return description.trim()
 }
 
 async function downloadImage(url, filename) {
@@ -233,19 +288,24 @@ async function seedDatabase() {
     const filename = `product-${i + 1}.jpg`
 
     // Download image
-    await downloadImage(imageUrl, filename)
+    if (!fs.existsSync(path.join(imageDir, filename))) {
+      await downloadImage(imageUrl, filename)
+    }
 
     const adjIndex = Math.floor(Math.random() * adjectives.length)
     const nounIndex = Math.floor(Math.random() * nouns.length)
+    const productName = `${adjectives[adjIndex]} ${nouns[nounIndex]} ${i + 1}`
 
     const basePrice = Math.random() * 900 + 50
     const discount = Math.random() > 0.7 ? Math.random() * 0.3 : 0
     const price = Math.round(basePrice * (1 - discount) * 100) / 100
     const originalPrice = Math.round(basePrice * 100) / 100
 
+    const description = generateProductDescription(category, productName)
+
     stmt.run(
-      `${adjectives[adjIndex]} ${nouns[nounIndex]} ${i + 1}`,
-      `High-quality ${category.toLowerCase()} product with excellent features and performance.`,
+      productName,
+      description,
       price,
       originalPrice,
       category,
