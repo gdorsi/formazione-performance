@@ -21,3 +21,4 @@ export async function removeFavorite(productId: number): Promise<number[]> {
   return await getFavorites()
 }
 
+

@@ -1,6 +1,5 @@
 ---
 theme: seriph
-background: https://cover.sli.dev
 title: Frontend Performance
 info: |
   Presentazione completa sulla Frontend Performance
@@ -13,8 +12,6 @@ duration: 45min
 ---
 
 # Frontend Performance
-
-Ottimizzare l'esperienza utente attraverso le performance
 
 <div class="mt-12 py-1">
   Premi Spazio per la prossima slide <carbon:arrow-right />
@@ -30,8 +27,6 @@ Le performance influenzano direttamente la soddisfazione dell'utente
 
 <div v-click class="mt-8">
 
-## Impatto sul Business
-
 - Le performance sono un fattore di ranking per Google Search
 - A nessuno piace usare un sito/app lento
 
@@ -42,35 +37,6 @@ Le performance influenzano direttamente la soddisfazione dell'utente
 🎯 **Messaggio chiave**: Le performance sono un mezzo per migliorare la UX, non un obiettivo fine a se stesso
 
 </div>
-
----
-layout: two-cols
-layoutClass: gap-8
----
-
-## Website
-
-Siti prevalentemente **statici**, contenuti informativi
-
-**Esempi:**
-- Blog
-- ECommerce
-- Landing page
-
-**Focus**: Caricamento veloce, stabilità visiva
-
-::right::
-
-## Webapp
-
-Applicazioni **interattive**, funzionalità dinamiche
-
-**Esempi:**
-- Applicazioni SaaS
-- Dashboard
-- Editor online
-
-**Focus**: Reattività alle interazioni, gestione JavaScript
 
 ---
 transition: slide-up
@@ -330,6 +296,35 @@ Misuriamo un sito reale!
 - https://www.immobiliare.it/vendita-case/napoli-provincia
 - https://www.airbnb.it/
 - 
+
+---
+layout: two-cols
+layoutClass: gap-8
+---
+
+## Website
+
+Siti prevalentemente **statici**, contenuti informativi
+
+**Esempi:**
+- Blog
+- ECommerce
+- Landing page
+
+**Focus**: Caricamento veloce, stabilità visiva
+
+::right::
+
+## Webapp
+
+Applicazioni **interattive**, funzionalità dinamiche
+
+**Esempi:**
+- Applicazioni SaaS
+- Dashboard
+- Editor online
+
+**Focus**: Reattività alle interazioni, gestione JavaScript
 
 ---
 transition: slide-up

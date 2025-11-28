@@ -43,3 +43,4 @@ export async function updateCartItem(productId: number, quantity: number): Promi
   return await getCartItems()
 }
 
+
